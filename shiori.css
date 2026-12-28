@@ -1,0 +1,48 @@
+/* しおり本体の見た目（アプリと保存版で共通） */
+* { box-sizing: border-box; }
+body { margin: 0; background: #fcdad5; color: #21252b; font: 16px/1.6 "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif; overflow-wrap: anywhere; }
+.theme-pink { --head: #fb7d78; --accent: #e85d5d; --soft: #fddad6; --on-head: #fff; }
+.theme-yellow { --head: #fcf1e2; --accent: #d9822b; --soft: #fdf1db; --on-head: #4a3b2c; }
+.theme-blue { --head: #13a8e6; --accent: #0088bf; --soft: #a9e2f8; --on-head: #fff; }
+
+.sheet { max-width: 640px; margin: 0 auto; background: #fff; min-height: 100vh; padding-bottom: 32px; }
+.cover { position: relative; background: var(--head); color: var(--on-head); min-height: 250px; padding: 60px 16px 44px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.cover h1 { font-size: 18px; margin: 14px 0 0; }
+.cover .bag { width: 56px; }
+.theme-yellow .bag { color: #ef8f82; }
+.cover .edge { position: absolute; left: 0; bottom: -1px; width: 100%; height: 16px; }
+.sheet h2 { font-size: 23px; font-weight: 600; margin: 0; padding: 12px 14px 8px; border-bottom: 1px solid var(--accent); }
+.block { padding: 14px 10px 24px; }
+.none { color: #6b7075; padding: 0 6px; }
+.sum h3 { font-size: 16px; margin: 10px 0 4px; }
+.sum-body { background: #f0f0f0; padding: 10px; font-size: 14px; }
+.sheet a { color: #0b6bcb; }
+
+.day { margin-bottom: 22px; }
+.day-bar { display: flex; justify-content: space-between; align-items: center; background: var(--soft); border-radius: 10px; padding: 7px 18px 7px 22px; margin: 0 0 4px; font-size: 16px; font-weight: 400; }
+.wd { display: inline-block; background: var(--accent); color: #fff; font-weight: 600; border-radius: 50%; width: 28px; line-height: 28px; text-align: center; margin-left: 4px; }
+.nth { background: #fff; padding: 2px 8px; }
+.stops { list-style: none; margin: 0; padding: 0; }
+.stop { position: relative; padding: 8px 0 8px 58px; }
+.stop::before { content: ""; position: absolute; left: 20px; top: 0; bottom: 0; border-left: 3px dashed var(--accent); }
+.stop:first-child::before { top: 50%; }
+.stop:last-child::before { bottom: 50%; }
+.stop:only-child::before { display: none; }
+.stop::after { content: ""; position: absolute; left: 13px; top: 50%; width: 17px; height: 19px; margin-top: -10px; background: var(--accent); clip-path: polygon(0 0, 50% 28%, 100% 0, 50% 100%); }
+.card { position: relative; background: #f0f0f0; padding: 11px 14px; min-height: 46px; }
+.card::before { content: ""; position: absolute; left: -11px; top: 50%; margin-top: -11px; border: 11px solid transparent; border-left: 0; border-right-color: #f0f0f0; }
+.stop-title { font-weight: 700; display: flex; flex-wrap: wrap; gap: 0 12px; }
+.ic { width: 17px; height: 17px; vertical-align: -3px; margin-right: 3px; }
+.stop-body { font-size: 15px; margin-top: 3px; }
+.photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+.photo { padding: 0; border: 0; background: none; cursor: zoom-in; }
+.photo.zoom { position: fixed; inset: 0; z-index: 50; background: rgba(0, 0, 0, .88); cursor: zoom-out; padding: 12px; overflow: auto; display: grid; justify-items: center; align-items: safe center; }
+.photo.zoom img { width: 100%; max-width: 900px; height: auto; aspect-ratio: auto; border-radius: 0; }
+.photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 7px; }
+
+@media print {
+  body { background: #fff; }
+  .cover { min-height: 0; padding: 20px 16px 30px; }
+  .card, .sum, .day-bar { break-inside: avoid; }
+  .sheet, .card, .wd, .day-bar { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
